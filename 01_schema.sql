@@ -20,7 +20,7 @@ CREATE TABLE rooms (
     room_id INT PRIMARY KEY AUTO_INCREMENT,
     room_number VARCHAR(10) NOT NULL UNIQUE,
     floor INT NOT NULL,
-    status VARCHAR(20) NOT NULL,
+    status VARCHAR(20) NOT NULL CHECK (status IN ('Available', 'Occupied', 'Maintenance')),
     type_id INT,
     FOREIGN KEY (type_id) REFERENCES room_types(type_id)
 );
@@ -39,7 +39,7 @@ CREATE TABLE reservations (
     FOREIGN KEY (staff_id) REFERENCES staff(staff_id),
     check_in DATE NOT NULL,
     check_out DATE NOT NULL,
-    status VARCHAR(20) NOT NULL,
+    status VARCHAR(20) NOT NULL CHECK (status IN ('Pending', 'Confirmed', 'Checked-In', 'Checked-Out', 'Cancelled')),
     CHECK (check_out > check_in)
 );
 CREATE TABLE reservation_rooms (
@@ -66,7 +66,7 @@ CREATE TABLE payments (
     payment_id INT PRIMARY KEY AUTO_INCREMENT,
     reservation_id INT NOT NULL,
     amount DECIMAL(10, 2) NOT NULL CHECK (amount > 0),
-    method VARCHAR(20) NOT NULL,
+    method VARCHAR(20) NOT NULL CHECK (method IN ('Cash', 'Credit Card', 'ABA Pay', 'Bank Transfer')),
     paid_date DATE NOT NULL,
     FOREIGN KEY (reservation_id) REFERENCES reservations(reservation_id)
 );
